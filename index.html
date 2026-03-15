@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Favorite Person ❤️</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --warm-beige: #f5f0e6;
+      --accent-teal:  #2dd4bf;
+      --deep-teal:   #0f766e;
+      --soft-gray:   #6b7280;
+      --gray-100:    #f3f4f6;
+      --white:       #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--warm-beige);
+      color: #1f2937;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    .section {
+      margin-bottom: 6rem;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .text-center { text-align: center; }
+    .italic { font-style: italic; }
+    .font-bold { font-weight: 700; }
+    .font-medium { font-weight: 500; }
+
+    .text-5xl { font-size: 3rem; line-height: 1; }
+    .text-6xl { font-size: 3.75rem; line-height: 1; }
+    .text-7xl { font-size: 4.5rem; line-height: 1; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-xl  { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-lg  { font-size: 1.125rem; line-height: 1.75rem; }
+
+    .space-y-6 > * + * { margin-top: 1.5rem; }
+    .space-y-8 > * + * { margin-top: 2rem; }
+    .space-y-10 > * + * { margin-top: 2.5rem; }
+    .space-y-12 > * + * { margin-top: 3rem; }
+
+    .p-6   { padding: 1.5rem; }
+    .px-16 { padding-left: 4rem; padding-right: 4rem; }
+    .py-8  { padding-top: 2rem; padding-bottom: 2rem; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.125rem;
+      border: 1px solid var(--soft-gray);
+      border-radius: 0.5rem;
+      outline: none;
+    }
+    input[type="text"]:focus {
+      border-color: var(--accent-teal);
+    }
+
+    button {
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-teal);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 9999px;
+      font-size: 1.125rem;
+      font-weight: 500;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: var(--deep-teal);
+    }
+
+    .card {
+      background-color: white;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+      border: 2px solid transparent;
+      text-align: left;
+    }
+    .card:hover {
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+    }
+
+    .card.selected {
+      background-color: rgba(45, 212, 191, 0.2);
+      border: 3px solid var(--accent-teal);
+      font-weight: 500;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+    @media (min-width: 768px) {
+      .md\:grid-cols-2 { grid-template-columns: repeat(2, 1fr); }
+      .md\:grid-cols-3 { grid-template-columns: repeat(3, 1fr); }
+      .md\:text-left   { text-align: left; }
+    }
+
+    .img-card {
+      overflow: hidden;
+      border-radius: 0.75rem;
+    }
+    .img-card img {
+      width: 100%;
+      height: 14rem;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hidden { display: none; }
+    .opacity-40 { opacity: 0.4; }
+    .line-through { text-decoration: line-through; }
+    .bg-gray-100 { background-color: var(--gray-100); }
+
+    .animate-pulse {
+      animation: pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+
+    .hover\:scale-110:hover { transform: scale(1.1); }
+
+    .flex-center {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      justify-content: center;
+      align-items: center;
+    }
+    @media (min-width: 640px) {
+      .sm\:flex-row { flex-direction: row; }
+    }
+
+    .proposal-btn {
+      color: white;
+      font-size: 1.875rem;
+      padding: 2rem 4rem;
+      border: none;
+      box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+      min-width: 220px;
+      text-align: center;
+      border-radius: 9999px;           /* very rounded / pill shape */
+    }
+
+    #yesBtn {
+      background-color: var(--deep-teal);
+    }
+    #yesBtn:hover {
+      transform: scale(1.08);
+      background-color: #0d5c57;
+    }
+
+    #noBtn {
+      background-color: var(--soft-gray);
+    }
+    #noBtn:hover {
+      background-color: #ef4444;
+    }
+
+    .text-deep-teal   { color: var(--deep-teal); }
+    .text-accent-teal { color: var(--accent-teal); }
+    .text-soft-gray   { color: var(--soft-gray); }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <section class="section text-center space-y-8">
+      <h1 class="text-5xl md:text-7xl font-bold text-deep-teal">Hey Gift...</h1>
+      <p class="text-xl md:text-2xl text-soft-gray italic">
+        I made something just for you. Ready for a little game? 😏
+      </p>
+    </section>
+
+    <section id="name-section" class="section space-y-6">
+      <h2 class="text-3xl text-accent-teal">First... what's your name?</h2>
+      <input id="nameInput" type="text" placeholder="Type here..." />
+      <button onclick="checkName()" class="btn-primary">Submit</button>
+      <p id="nameHint" class="text-soft-gray hidden italic mt-4"></p>
+    </section>
+
+    <section id="qualities-section" class="section hidden space-y-10">
+      <h2 class="text-3xl text-accent-teal text-center md:text-left">Why should we date?</h2>
+      <p class="text-lg text-soft-gray text-center md:text-left italic">Pick the ones that feel true 💭</p>
+
+      <div class="grid md:grid-cols-2">
+        <button onclick="selectQuality(this, true)" class="card">Good morning from you hits different</button>
+        <button onclick="selectQuality(this, true)" class="card">You’re my favorite person to do life with, no matter how small the moment</button>
+        <button onclick="selectQuality(this, true)" class="card">You’re the only person I want to share both the boring and exciting parts of life with</button>
+        <button onclick="selectQuality(this, false)" class="card">Terrible at texting back quickly</button>
+        <button onclick="selectQuality(this, false)" class="card">We can practice expressing love on each other until we get good at it</button>
+      </div>
+
+      <p id="qualitiesProgress" class="text-center text-lg font-medium text-deep-teal hidden mt-8">
+        Yeah… these are exactly why we should be together ❤️ Keep going
+      </p>
+    </section>
+
+    <section id="best-section" class="section hidden space-y-10">
+      <h2 class="text-3xl text-accent-teal text-center">Who is the best person in the world?</h2>
+      <div class="grid md:grid-cols-3">
+        <button onclick="pickBest(this, false)" class="card img-card">
+          <img src="./image/the duck.jpeg" alt="Duck" />
+          <p class="p-3">The Duck</p>
+        </button>
+        <button onclick="pickBest(this, false)" class="card img-card">
+          <img src="./image/darth vader.jpeg" alt="Darth" />
+          <p class="p-3">Darth Vader</p>
+        </button>
+        <button onclick="pickBest(this, true)" class="card img-card">
+          <img src="./image/gift.jpeg" alt="Gift" />
+          <p class="p-3">Gift</p>
+        </button>
+      </div>
+    </section>
+
+    <section id="proposal-section" class="section hidden text-center space-y-12">
+      <h2 class="text-5xl md:text-6xl font-bold text-deep-teal">
+        So... Will you be my girlfriend?
+      </h2>
+      <div class="flex-center sm:flex-row">
+        <button id="yesBtn" onclick="sayYes()" class="proposal-btn">Yes! ❤️</button>
+        <button id="noBtn" class="proposal-btn">No 😢</button>
+      </div>
+      <p id="noMessage" class="text-xl italic text-soft-gray hidden"></p>
+    </section>
+
+  </div>
+
+  <script>
+    let attempts = 0;
+
+    function checkName() {
+      const input = document.getElementById('nameInput').value.trim().toLowerCase();
+      const hint = document.getElementById('nameHint');
+      const isCorrect = input.includes('ihevueme');
+
+      if (isCorrect) {
+        hint.classList.remove('hidden');
+        hint.innerHTML = "Yesss... that's the one 😏<br>Gift Ihevueme already sounds perfect... 👀❤️";
+        setTimeout(() => {
+          document.getElementById('qualities-section').classList.remove('hidden');
+          document.getElementById('qualities-section').scrollIntoView({ behavior: 'smooth' });
+        }, 1800);
+      } else if (attempts < 2) {
+        hint.classList.remove('hidden');
+        hint.textContent = "Hmm... not quite. Try again 😉";
+        attempts++;
+      } else {
+        hint.classList.remove('hidden');
+        hint.innerHTML = "Maybe try <strong>my last name</strong>... just saying 👀<br>(Hint: it starts with \"I\")";
+      }
+    }
+
+    let goodCount = 0;
+    function selectQuality(btn, isGood) {
+      if (!isGood) {
+        btn.classList.add('opacity-40', 'line-through', 'bg-gray-100');
+        btn.disabled = true;
+        return;
+      }
+      btn.classList.add('selected');
+      goodCount++;
+      if (goodCount >= 3) {
+        document.getElementById('qualitiesProgress').classList.remove('hidden');
+        setTimeout(() => {
+          document.getElementById('best-section').classList.remove('hidden');
+          document.getElementById('best-section').scrollIntoView({ behavior: 'smooth' });
+        }, 1200);
+      }
+    }
+
+    function pickBest(btn, isHer) {
+      if (!isHer) {
+        btn.classList.add('animate-pulse');
+        setTimeout(() => btn.classList.remove('animate-pulse'), 800);
+        return;
+      }
+      document.getElementById('proposal-section').classList.remove('hidden');
+      document.getElementById('proposal-section').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    const messages = ["What?", "Whyyy?", "I thought you loved me ;(", "Please reconsider...", "Okay fine... but look 👇"];
+    let msgIndex = 0;
+
+    document.getElementById('noBtn').addEventListener('click', () => {
+      const btn = document.getElementById('noBtn');
+      const msgEl = document.getElementById('noMessage');
+
+      btn.textContent = messages[msgIndex] || "JUST SAY YES ALREADY 😭";
+      if (msgIndex < messages.length) btn.classList.add('bg-red-600');
+
+      msgEl.classList.remove('hidden');
+      msgEl.textContent = "Come on Gift... you know you want to ❤️";
+
+      msgIndex++;
+      if (msgIndex >= messages.length) {
+        btn.classList.add('text-5xl', 'w-full', 'max-w-md', 'mx-auto', 'block', 'bg-deep-teal');
+        btn.textContent = "YES ❤️";
+        btn.onclick = sayYes;
+      }
+    });
+
+    function sayYes() {
+      const message = encodeURIComponent("I said YES!!! 🎉😍\nGift Ihevueme sounds so right... ❤️");
+      window.location.href = `https://wa.me/+2349033766805?text=${message}`;
+    }
+  </script>
+
+</body>
+</html>
